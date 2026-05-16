@@ -1,0 +1,152 @@
+[
+  {
+    "Name": "docker-workflow-env-doctor",
+    "Function": "Invoke-DockerWorkflowEnvironmentDoctor",
+    "Description": "Run a full Docker workstation health diagnostic.",
+    "Usage": "No Target required. Optional ExtraArgs are ignored."
+  },
+  {
+    "Name": "docker-workflow-context-safe-switch",
+    "Function": "Invoke-DockerWorkflowContextSafeSwitch",
+    "Description": "Safely switch Docker context with production guardrails.",
+    "Usage": "Target[0]=context-name. ExtraArgs optional: --force-risky"
+  },
+  {
+    "Name": "docker-workflow-compose-reset",
+    "Function": "Invoke-DockerWorkflowComposeReset",
+    "Description": "Reset compose stack by stopping, optionally pulling, and bringing it up again.",
+    "Usage": "Target[0]=compose-file(optional). ExtraArgs optional: --volumes --skip-pull --no-build"
+  },
+  {
+    "Name": "docker-workflow-compose-health-wait",
+    "Function": "Invoke-DockerWorkflowComposeHealthWait",
+    "Description": "Wait until compose service containers are healthy or running.",
+    "Usage": "Target[0]=compose-file(optional), Target[1]=timeout-seconds(optional). ExtraArgs optional: service names"
+  },
+  {
+    "Name": "docker-workflow-log-bundle",
+    "Function": "Invoke-DockerWorkflowCollectLogBundle",
+    "Description": "Collect Docker diagnostics and compose logs into a zip bundle.",
+    "Usage": "Target[0]=output-directory(optional), Target[1]=compose-file(optional)"
+  },
+  {
+    "Name": "docker-workflow-port-conflicts",
+    "Function": "Invoke-DockerWorkflowFindPortConflicts",
+    "Description": "Detect host port conflicts referenced by compose port mappings.",
+    "Usage": "Target[0]=compose-file(optional)"
+  },
+  {
+    "Name": "docker-workflow-validate-env",
+    "Function": "Invoke-DockerWorkflowValidateEnvironment",
+    "Description": "Validate required environment variables before running containers.",
+    "Usage": "Target=<required env var names>. ExtraArgs optional: --env-file <path>"
+  },
+  {
+    "Name": "docker-workflow-release-build-push",
+    "Function": "Invoke-DockerWorkflowReleaseBuildPush",
+    "Description": "Build an image and push release tags to registry.",
+    "Usage": "Target[0]=image, Target[1]=version, Target[2]=context(optional). ExtraArgs optional: --latest"
+  },
+  {
+    "Name": "docker-workflow-release-multiarch-push",
+    "Function": "Invoke-DockerWorkflowReleaseMultiArchPush",
+    "Description": "Build and push multi-architecture images with buildx.",
+    "Usage": "Target[0]=image, Target[1]=version, Target[2]=context(optional). ExtraArgs optional: --latest --platforms value --builder value"
+  },
+  {
+    "Name": "docker-workflow-cleanup-local",
+    "Function": "Invoke-DockerWorkflowCleanupLocalArtifacts",
+    "Description": "Clean local Docker artifacts with optional volume and cache cleanup.",
+    "Usage": "No Target required. ExtraArgs optional: --all-images --include-volumes --include-build-cache"
+  },
+  {
+    "Name": "docker-workflow-save-image-backup",
+    "Function": "Invoke-DockerWorkflowSaveImageBackup",
+    "Description": "Save a Docker image into a backup archive.",
+    "Usage": "Target[0]=image, Target[1]=output-file(optional)"
+  },
+  {
+    "Name": "docker-workflow-load-image-backup",
+    "Function": "Invoke-DockerWorkflowLoadImageBackup",
+    "Description": "Load a Docker image from a backup archive.",
+    "Usage": "Target[0]=input-file"
+  },
+  {
+    "Name": "docker-workflow-volume-backup",
+    "Function": "Invoke-DockerWorkflowVolumeBackup",
+    "Description": "Backup a named volume to compressed archive.",
+    "Usage": "Target[0]=volume-name, Target[1]=output-file(optional)"
+  },
+  {
+    "Name": "docker-workflow-volume-restore",
+    "Function": "Invoke-DockerWorkflowVolumeRestore",
+    "Description": "Restore a volume from compressed archive.",
+    "Usage": "Target[0]=volume-name, Target[1]=backup-file"
+  },
+  {
+    "Name": "docker-workflow-hub-list-tags",
+    "Function": "Invoke-DockerWorkflowHubListTags",
+    "Description": "List Docker Hub repository tags via API.",
+    "Usage": "Target[0]=namespace, Target[1]=repository. ExtraArgs optional: --page-size <int>"
+  },
+  {
+    "Name": "docker-workflow-hub-delete-tags",
+    "Function": "Invoke-DockerWorkflowHubDeleteTags",
+    "Description": "Delete one or more Docker Hub tags via API.",
+    "Usage": "Target[0]=namespace, Target[1]=repository, Target[2..]=tag names. Requires DOCKER_HUB_TOKEN"
+  },
+  {
+    "Name": "docker-workflow-ensure-login",
+    "Function": "Invoke-DockerWorkflowEnsureLogin",
+    "Description": "Verify that registry login credentials exist in local Docker config.",
+    "Usage": "Target[0]=registry(optional). Defaults to Docker Hub."
+  },
+  {
+    "Name": "docker-workflow-bootstrap-node",
+    "Function": "Invoke-DockerWorkflowBootstrapNode",
+    "Description": "Scaffold a Node.js Docker-ready starter project.",
+    "Usage": "Target[0]=project-directory. ExtraArgs optional: --force"
+  },
+  {
+    "Name": "docker-workflow-bootstrap-python",
+    "Function": "Invoke-DockerWorkflowBootstrapPython",
+    "Description": "Scaffold a Python Docker-ready starter project.",
+    "Usage": "Target[0]=project-directory. ExtraArgs optional: --force"
+  },
+  {
+    "Name": "docker-workflow-bootstrap-dotnet",
+    "Function": "Invoke-DockerWorkflowBootstrapDotnet",
+    "Description": "Scaffold a .NET Docker-ready starter project.",
+    "Usage": "Target[0]=project-directory. ExtraArgs optional: --force"
+  },
+  {
+    "Name": "docker-workflow-local-ci-parity",
+    "Function": "Invoke-DockerWorkflowLocalCiParity",
+    "Description": "Run local compose build plus test command to mimic CI behavior.",
+    "Usage": "Target[0]=service, Target[1]=compose-file(optional). ExtraArgs optional: test command tokens"
+  },
+  {
+    "Name": "docker-workflow-build-and-test-container",
+    "Function": "Invoke-DockerWorkflowBuildAndTestContainer",
+    "Description": "Build an image and run an explicit test command inside it.",
+    "Usage": "Target[0]=image, Target[1]=context(optional). ExtraArgs required: test command tokens"
+  },
+  {
+    "Name": "docker-workflow-rebuild-restart-service",
+    "Function": "Invoke-DockerWorkflowRebuildRestartService",
+    "Description": "Rebuild and restart one compose service without restarting dependencies.",
+    "Usage": "Target[0]=service, Target[1]=compose-file(optional)"
+  },
+  {
+    "Name": "docker-workflow-recreate-network",
+    "Function": "Invoke-DockerWorkflowRecreateNetwork",
+    "Description": "Recreate a Docker network with optional create flags.",
+    "Usage": "Target[0]=network-name. ExtraArgs optional: --force plus docker network create options"
+  },
+  {
+    "Name": "docker-workflow-stack-up-with-checks",
+    "Function": "Invoke-DockerWorkflowStackUpWithChecks",
+    "Description": "Validate environment, verify compose config, bring stack up, and wait for health.",
+    "Usage": "Target[0]=compose-file(optional), Target[1..]=required env vars(optional). ExtraArgs optional: --timeout <seconds> --env-file <path> and service filters"
+  }
+]
